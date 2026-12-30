@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe4">
+  <title>小羊迎新 · 调色工坊 | 智见甄彩</title>
+  <style>
+    :root {
+      --paper:#f7efe4; --paper2:#fffaf2; --ink:#49372e; --muted:#806c5c;
+      --red:#bd4739; --red2:#d96850; --gold:#e5b65c; --gold2:#f5d888;
+      --cream:#fff2d9; --line:#e9d7bc; --green:#72876b; --blue:#4c6f8d;
+      --shadow:#68372d1c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--paper);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:linear-gradient(90deg,transparent 95%,#edddc7 95%),linear-gradient(transparent 95%,#edddc7 95%);background-size:24px 24px;mask-image:linear-gradient(to bottom,#000 0%,transparent 70%)}
+    button,input{font:inherit} button{cursor:pointer}
+    .shell{position:relative;max-width:1040px;margin:0 auto;padding:22px 28px 48px}
+    header{height:54px;display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.06em}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--gold);border-radius:10px}
+    .brand-mark canvas{width:35px;height:26px;image-rendering:pixelated}
+    .brand small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.18em}
+    .season-pill{border:1px solid #dfc99f;background:#fff5dc;border-radius:999px;padding:9px 14px;color:#8a5b2a;font-size:12px;font-weight:800;letter-spacing:.08em}
+    main{min-height:600px}
+    .panel{background:var(--paper2);border:2px solid #e5d1b4;border-radius:24px;box-shadow:0 12px 34px var(--shadow),5px 5px 0 #ead5b8;padding:clamp(22px,4vw,44px)}
+    .hero{display:grid;grid-template-columns:1fr .85fr;gap:30px;align-items:center;min-height:500px}
+    .eyebrow{font-size:12px;color:var(--red);font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-.04em;margin:13px 0 18px}
+    h1 em{font-style:normal;color:var(--red);display:block}
+    .intro{max-width:440px;color:var(--muted);line-height:1.9;font-size:15px}
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:27px;flex-wrap:wrap}
+    .primary,.secondary{border:0;border-radius:12px;padding:14px 22px;font-weight:900;letter-spacing:.04em;transition:transform .15s,box-shadow .15s}
+    .primary{background:var(--red);color:#fff9ed;box-shadow:0 4px 0 #87332b}.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #87332b}
+    .secondary{background:#f4e8d4;color:var(--ink);border:1px solid #dfc9a9}.secondary:hover{background:#f9eddc}
+    .microcopy{font-size:12px;color:var(--muted)}
+    .hero-art{position:relative;min-height:360px;border-radius:22px;background:linear-gradient(155deg,#f7d98d,#e8a66c 62%,#ca6550);overflow:hidden;border:2px solid #e3c184;display:grid;place-items:center}
+    .hero-art::before,.hero-art::after{content:"";position:absolute;width:110px;height:110px;border:2px solid #fff7df70;border-radius:50%;top:30px;left:30px}
+    .hero-art::after{width:170px;height:170px;top:auto;left:auto;right:-30px;bottom:-45px}
+    .pixel-sheep{position:relative;z-index:2;width:260px;height:190px;image-rendering:pixelated;filter:drop-shadow(7px 9px 0 #76473338);animation:bob 2.8s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-7px)}}
+    .lantern{position:absolute;z-index:1;right:42px;top:24px;width:48px;height:64px;background:var(--red);border:3px solid #8e392e;border-radius:13px 13px 17px 17px;box-shadow:inset 6px 0 #ffffff24}
+    .lantern::before{content:"";position:absolute;top:-11px;left:9px;width:24px;height:8px;border:3px solid #8e392e;border-bottom:0;border-radius:8px 8px 0 0}
+    .lantern::after{content:"福";position:absolute;inset:0;display:grid;place-items:center;color:#ffe8a7;font-size:21px;font-weight:900}
+    .lantern i{position:absolute;bottom:-22px;left:20px;width:3px;height:19px;background:#9f4c32}
+    .hill{position:absolute;bottom:-48px;width:120%;height:110px;border-radius:50% 50% 0 0;background:#75856a;left:-10%;}
+    .hill::after{content:"";position:absolute;top:12px;left:28%;width:46%;height:13px;background:#eec576;border-radius:50%}
+    .hero-stats{position:absolute;bottom:20px;left:22px;right:22px;z-index:3;display:flex;justify-content:space-between;color:#fff6df;font-size:11px;font-weight:800;letter-spacing:.08em}
+    .stats{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.stat{background:#fff6e5;border:1px solid #eddfc7;border-radius:11px;padding:11px 13px;font-size:12px;color:var(--muted)}.stat b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+    .game-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
+    .game-top h2{font-size:clamp(24px,4vw,36px);margin:6px 0 8px;letter-spacing:-.03em}.game-top p{margin:0;color:var(--muted);line-height:1.65}
+    .level-tag{flex:none;border:1px solid #e8d5b8;border-radius:10px;padding:9px 12px;background:#fff6e7;color:#9c6433;font-size:12px;font-weight:900}
+    .progress{display:flex;gap:7px;margin:0 0 26px}.progress span{height:7px;flex:1;border-radius:999px;background:#eadcc8}.progress span.done{background:var(--red)}.progress span.now{background:var(--gold)}
+    .workbench{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+    .swatch-card,.controls-card{border:1px solid #eadbc5;border-radius:18px;background:#fffaf2;padding:22px}
+    .label{font-size:11px;font-weight:900;letter-spacing:.16em;color:#9b6e45;text-transform:uppercase}
+    .color-chip{height:165px;border:5px solid #fff;border-radius:14px;margin:12px 0 13px;box-shadow:0 0 0 1px #e6d4b8,0 6px 15px #553b2419;display:grid;place-items:end start;padding:12px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 3px #412b2b8c}
+    .chip-caption{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+    .mix-preview{height:79px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 1px #e6d4b8;margin:12px 0 10px;transition:background .15s}
+    .range-row{margin:14px 0}.range-head{display:flex;justify-content:space-between;margin-bottom:7px;font-size:13px;font-weight:800}.range-head span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;accent-color:var(--red);height:8px}
+    .slider-red{accent-color:#bd4739!important}.slider-gold{accent-color:#d49a3f!important}.slider-cream{accent-color:#b89566!important}
+    .hint{font-size:12px;color:var(--muted);line-height:1.7;background:#f8efdf;padding:10px 12px;border-radius:10px;margin-top:16px}
+    .actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}
+    .feedback{min-height:20px;font-size:13px;color:var(--red);font-weight:800}
+    .palette-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+    .custom-color-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+    .color-count-actions{justify-content:flex-start;margin-top:15px}.color-count-actions button{padding:10px 12px;font-size:12px}.color-count-actions button:disabled{opacity:.45;cursor:not-allowed}
+    .palette-choice{border:2px solid #eadbc5;background:#fffaf2;border-radius:14px;padding:10px;text-align:left;color:var(--ink);transition:.15s;min-height:105px}
+    .palette-choice:hover{transform:translateY(-2px);border-color:#dfbd7e}.palette-choice.selected{border-color:var(--red);box-shadow:0 0 0 3px #bd47391c}
+    .palette-choice .swatch{height:43px;border-radius:8px;margin-bottom:9px;border:1px solid #00000010}.palette-choice strong{font-size:12px}.palette-choice small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .selection-strip{display:flex;gap:8px;min-height:52px;align-items:center;background:#f8efdf;border:1px dashed #d9c4a3;border-radius:12px;padding:9px 12px;flex-wrap:wrap}
+    .selection-strip span{font-size:12px;color:var(--muted)}.mini-swatch{width:29px;height:29px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #c8b49a}
+    .store-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:center}
+    .shop-scene{position:relative;min-height:288px;background:#f4dfb9;border:2px solid #dfc69d;border-radius:18px;overflow:hidden;display:grid;place-items:end center;padding-bottom:31px}
+    .shop-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 17%,#fff7dd 0 2px,transparent 3px),radial-gradient(circle at 84% 27%,#fff7dd 0 2px,transparent 3px);background-size:24px 24px}
+    .shop{position:relative;z-index:1;width:78%;height:190px;background:#fff3db;border:4px solid var(--ink);box-shadow:6px 6px 0 #6c47331c;display:flex;flex-direction:column;align-items:center}
+    .shop-roof{height:35px;width:calc(100% + 8px);margin-top:-4px;background:var(--shop-roof,var(--red));border:4px solid var(--ink);position:relative}
+    .shop-roof::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:10px;background:repeating-linear-gradient(90deg,var(--shop-roof,var(--red)) 0 20px,#fff4da 20px 40px);border-bottom:3px solid var(--ink)}
+    .shop-sign{position:absolute;top:45px;padding:5px 12px;background:var(--shop-sign,var(--gold));border:3px solid var(--ink);font-size:12px;font-weight:900;letter-spacing:.13em}
+    .shop-window{position:absolute;left:14px;bottom:14px;width:58px;height:72px;background:var(--shop-window,#d9674f);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px #fff2d9}
+    .shop-window::after{content:"";position:absolute;left:22px;top:0;bottom:0;width:4px;background:var(--ink)}
+    .shop-door{position:absolute;right:14px;bottom:0;width:52px;height:99px;background:#a86a46;border:4px solid var(--ink);border-bottom:0}
+    .shop-door::after{content:"";position:absolute;right:7px;top:48px;width:6px;height:6px;background:#f7d978}
+    .shop-sheep{position:absolute;bottom:8px;left:calc(50% - 33px);z-index:2;width:72px;height:52px;image-rendering:pixelated}
+    .decor-controls{display:grid;gap:12px}.decor-row{display:grid;grid-template-columns:94px 1fr;align-items:center;gap:10px;padding:12px;border:1px solid #eadbc5;border-radius:13px;background:#fffaf2}.decor-row b{font-size:12px}.swatch-picks{display:flex;gap:8px}.swatch-pick{width:29px;height:29px;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #d8c6a9;cursor:pointer}.swatch-pick.active{outline:3px solid #bd4739;outline-offset:2px}
+    .finish{text-align:center;max-width:680px;margin:0 auto}.finish .pixel-sheep{width:200px;height:145px;filter:drop-shadow(5px 6px 0 #76473325)}
+    .result-card{margin:18px auto 22px;background:#fff5df;border:2px solid #e6c983;border-radius:18px;padding:20px;max-width:480px;box-shadow:4px 4px 0 #ead7b6}
+    .result-card h3{margin:0 0 6px;font-size:22px;color:var(--red)}.result-card p{margin:0;color:var(--muted);font-size:13px}
+    .result-colors{display:flex;justify-content:center;gap:10px;margin:18px 0;flex-wrap:wrap}.result-colors i{width:49px;height:49px;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 1px #d5bd97}
+    .score-line{display:flex;justify-content:center;gap:16px;color:var(--muted);font-size:12px}.score-line b{color:var(--ink)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;margin:22px 0}.service{border:1px solid #eadbc5;background:#fffaf2;padding:13px;border-radius:12px}.service b{font-size:12px;display:block;margin-bottom:4px}.service small{font-size:11px;line-height:1.5;color:var(--muted)}
+    footer{text-align:center;color:#9b8976;font-size:11px;letter-spacing:.08em;margin-top:34px}
+    .modal-backdrop{position:fixed;inset:0;background:#34251dcc;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(460px,100%);background:var(--paper2);border:2px solid #e4cfad;border-radius:20px;padding:25px;box-shadow:0 16px 45px #21150e44}.modal h3{margin-bottom:8px}.modal p{color:var(--muted);line-height:1.8;font-size:14px}.modal-close{float:right;border:0;background:#f1e4d0;border-radius:8px;padding:5px 9px;color:var(--ink)}
+    @media(max-width:740px){.shell{padding:16px 15px 34px}header{margin-bottom:18px}.hero,.workbench,.custom-color-layout,.store-layout{grid-template-columns:1fr}.hero{gap:21px}.hero-art{min-height:280px}.hero-stats{bottom:14px}.game-top{margin-bottom:18px}.swatch-card,.controls-card{padding:16px}.color-chip{height:125px}.palette-grid{grid-template-columns:repeat(2,1fr)}.color-count-actions{gap:7px}.color-count-actions button{padding:9px;font-size:11px}.services{grid-template-columns:1fr}.shop-scene{min-height:250px}.season-pill{font-size:10px;padding:8px 10px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark"><canvas class="sheep-canvas" width="128" height="96" aria-label="像素小羊"></canvas></span><span>智见甄彩<small>NEW YEAR COLOR WORKSHOP</small></span></div>
+      <span class="season-pill">✦ 新春限定 · 3 关挑战 ✦</span>
+    </header>
+    <main id="app"></main>
+    <footer>智见甄彩 · 让色彩和好生意一起焕新</footer>
+  </div>
+  <script>
+    const palette = [
+      {name:'朱砂红',hex:'#C94B3C',note:'热闹开场'},
+      {name:'琥珀金',hex:'#E4B85E',note:'添一点喜气'},
+      {name:'糯米白',hex:'#F3E8D2',note:'留出呼吸感'},
+      {name:'松针绿',hex:'#74866B',note:'稳稳的底色'},
+      {name:'藕粉',hex:'#D99B91',note:'柔和点缀'},
+      {name:'栗子棕',hex:'#64483A',note:'温暖收边'}
+    ];
+    const app = document.getElementById('app');
+    const pigments = ['#D34536','#E9B74F','#FFF0D5'];
+    let stage = 0, mix = [], targetRecipe = [], currentTarget = {}, mixScore = 0;
+    let stageTwoColors = [], activeColor = 0, comboScore = 0;
+    let decoration = ['#C94B3C','#E4B85E','#74866B'], totalScore = 0;
+
+    function drawPixelSheep(canvas){
+      if(!canvas) return;
+      const c=canvas.getContext('2d'); c.imageSmoothingEnabled=false; c.clearRect(0,0,canvas.width,canvas.height);
+      const p=4, px=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*p,y*p,w*p,h*p)};
+      const ink='#4c352b', wool='#fff3dc', shade='#e4cfaa', hi='#fffaf0', face='#efc69f', blush='#d98672', red='#bd4739', gold='#ecc25f', hoof='#51372e';
+      // Tail and dark pixel outline for the compact wool body.
+      px(3,12,2,3,ink);px(2,13,2,2,shade);px(5,9,14,8,ink);px(6,8,12,1,ink);px(7,7,10,1,ink);px(6,9,12,7,wool);px(7,8,10,1,hi);
+      // Broken fleece outline and soft pixel tufts.
+      px(7,6,2,2,ink);px(8,5,3,2,ink);px(11,6,3,1,ink);px(14,5,3,2,ink);px(17,7,2,2,ink);
+      px(7,6,2,2,hi);px(9,5,2,2,wool);px(11,6,3,1,hi);px(14,5,2,2,wool);px(16,7,2,2,hi);
+      px(5,10,1,2,hi);px(5,13,1,2,wool);px(18,10,1,2,wool);px(18,13,1,2,shade);
+      // Warm face with a short muzzle, small ear, eye and nose.
+      px(17,4,6,7,ink);px(18,4,4,2,hi);px(18,6,2,4,shade);px(19,5,4,5,face);px(22,6,2,3,face);px(23,8,2,2,ink);px(23,8,1,1,face);
+      px(21,6,1,1,ink);px(21,6,1,1,ink);px(20,8,1,1,blush);px(24,8,1,1,hoof);
+      px(18,3,2,2,ink);px(18,3,1,1,shade);px(18,4,1,1,blush);
+      // New Year scarf, small gold clasp.
+      px(16,10,4,2,red);px(17,12,2,2,red);px(18,10,1,1,gold);
+      // Four short legs with pixel hooves.
+      px(7,16,2,5,ink);px(8,17,1,3,wool);px(8,20,2,1,hoof);
+      px(11,16,2,5,ink);px(12,17,1,3,shade);px(12,20,2,1,hoof);
+      px(15,16,2,5,ink);px(16,17,1,3,wool);px(16,20,2,1,hoof);
+      px(18,15,2,6,ink);px(19,16,1,4,shade);px(19,20,2,1,hoof);
+      // Wool highlight pixels.
+      px(8,9,1,1,shade);px(13,9,1,1,hi);px(10,12,1,1,shade);px(15,13,1,1,hi);
+    }
+    function drawAllSheep(){document.querySelectorAll('.sheep-canvas').forEach(drawPixelSheep)}
+    function progressBar(){return `<div class="progress" aria-label="游戏进度">${[0,1,2,3,4].map(i=>`<span class="${i<stage?'done':i===stage?'now':''}"></span>`).join('')}</div>`}
+    function shellTitle(kicker,title,description,tag){return `<div class="game-top"><div><div class="eyebrow">${kicker}</div><h2>${title}</h2><p>${description}</p></div><span class="level-tag">${tag}</span></div>${progressBar()}`}
+    function render(){
+      if(stage===0) renderHome(); else if(stage===1) renderMix(); else if(stage===2) renderPalette(); else if(stage===3) renderStore(); else renderFinish();
+      drawAllSheep(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function renderHome(){
+      app.innerHTML=`<section class="panel hero">
+        <div><div class="eyebrow">一场小小的新年色彩冒险</div><h1>小羊迎新<em>调色工坊</em></h1>
+          <p class="intro">灯笼还没点亮，礼盒也等着新配色。跟着小羊一起调出喜气、配好年礼，再把门店装点成新年的样子。</p>
+          <div class="cta-row"><button class="primary" id="start">开始闯关 <span aria-hidden="true">→</span></button><span class="microcopy">轻松玩一局，约 3 分钟</span></div>
+          <div class="stats"><div class="stat"><b>3 个</b>暖心小关卡</div><div class="stat"><b>6 种</b>新年配色</div><div class="stat"><b>1 张</b>专属配色卡</div></div>
+        </div>
+        <div class="hero-art"><div class="lantern"><i></i></div><canvas class="sheep-canvas pixel-sheep" width="128" height="96" aria-label="戴着新年围巾的像素小羊"></canvas><div class="hill"></div><div class="hero-stats"><span>COLOR QUEST</span><span>福气值 +1 ✦</span></div></div>
+      </section>`;
+      document.getElementById('start').onclick=()=>{stage=1;render()};
+    }
+    function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+    function rgbToHex([r,g,b]){return '#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase()}
+    function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+    function randomWarmRecipe(){const red=randomInt(18,70);const gold=randomInt(12,Math.max(12,92-red));return[red,gold,100-red-gold]}
+    function mixRecipe(recipe){const sum=recipe.reduce((a,b)=>a+b,0)||1;const colors=pigments.map(hexToRgb);return rgbToHex([0,1,2].map(i=>colors.reduce((v,c,j)=>v+c[i]*recipe[j]/sum,0)))}
+    function colorName(recipe){if(recipe[0]>=54&&recipe[1]<28)return'新岁福红';if(recipe[1]>=42)return'柿灯暖橙';if(recipe[2]>=36)return'奶杏初春';return'珊瑚迎春'}
+    function startNewSession(){
+      targetRecipe=randomWarmRecipe();currentTarget={hex:mixRecipe(targetRecipe),name:colorName(targetRecipe)};
+      mix=randomWarmRecipe();stageTwoColors=Array.from({length:randomInt(3,5)},()=>randomWarmRecipe());activeColor=0;
+      mixScore=0;comboScore=0;totalScore=0;decoration=['#C94B3C','#E4B85E','#74866B'];
+    }
+    function mixedColor(){return mixRecipe(mix)}
+    function scoreColor(a,b){const x=hexToRgb(a),y=hexToRgb(b);const d=Math.sqrt(x.reduce((s,v,i)=>s+(v-y[i])**2,0));return Math.max(0,Math.round(100-d/2.3))}
+    function renderMix(){
+      app.innerHTML=`<section class="panel">${shellTitle('第一关 · 调出喜气','调一盏刚刚好的灯笼红','拖动色浆比例，让你的试色尽量靠近目标色。每一点变化，小羊都会认真看。','01 / 03')}
+        <div class="workbench">
+          <div class="swatch-card"><div class="label">本局随机目标色</div><div class="color-chip" style="background:${currentTarget.hex}"><span>${currentTarget.name}</span></div><div class="chip-caption"><span>每局配方随机生成</span><b>${currentTarget.hex}</b></div><div class="hint">小提示：红色打底，少量金橙提暖，米白可以把颜色调柔和。</div></div>
+          <div class="controls-card"><div class="label">你的试色</div><div class="mix-preview" id="mixPreview"></div><div class="chip-caption"><span>当前配色</span><b id="mixHex"></b></div>
+            ${[['朱砂红',0,'slider-red'],['金橙黄',1,'slider-gold'],['米白',2,'slider-cream']].map(([name,index,cls])=>`<div class="range-row"><div class="range-head"><span>${name}</span><span id="value${index}">${mix[index]}%</span></div><input aria-label="${name}比例" class="${cls}" type="range" min="0" max="100" value="${mix[index]}" data-index="${index}"></div>`).join('')}
+            <div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="secondary" id="backHome">先看看</button><button class="primary" id="submitMix">锁定颜色 →</button></div>
+          </div>
+        </div>
+      </section>`;
+      const update=()=>{const hex=mixedColor();document.getElementById('mixPreview').style.background=hex;document.getElementById('mixHex').textContent=hex;document.querySelectorAll('input[type=range]').forEach(el=>{document.getElementById('value'+el.dataset.index).textContent=el.value+'%'});};
+      document.querySelectorAll('input[type=range]').forEach(el=>el.oninput=()=>{mix[Number(el.dataset.index)]=Number(el.value);update()});update();
+      document.getElementById('submitMix').onclick=()=>{mixScore=scoreColor(mixedColor(),currentTarget.hex);totalScore+=mixScore;document.getElementById('feedback').textContent=`试色完成！接近度 ${mixScore} 分，小羊把它收进配色册啦。`;setTimeout(()=>{stage=2;render()},850)};
+      document.getElementById('backHome').onclick=()=>{stage=0;render()};
+    }
+    function renderPalette(){
+      const currentHexes=stageTwoColors.map(mixRecipe);
+      app.innerHTML=`<section class="panel">${shellTitle('第二关 · 自由调色','亲手调一组新年色','每局随机出现 3–5 个色样。选中一个色样，自己调整红、金、米白比例；没有标准答案。','02 / 03')}
+        <div class="custom-color-layout">
+          <div class="controls-card"><div class="label">本局随机色样 · ${stageTwoColors.length} 种</div>
+            <div class="palette-grid" id="customColorGrid">${currentHexes.map((hex,i)=>`<button class="palette-choice ${activeColor===i?'selected':''}" data-color-index="${i}" aria-pressed="${activeColor===i}"><div class="swatch" style="background:${hex}"></div><strong>色样 ${String(i+1).padStart(2,'0')}</strong><small>${colorName(stageTwoColors[i])}</small></button>`).join('')}</div>
+            <div class="actions color-count-actions"><button class="secondary" id="removeColor" ${stageTwoColors.length<=3?'disabled':''}>− 少一个</button><button class="secondary" id="shuffleColors">随机换一组 ↻</button><button class="secondary" id="addColor" ${stageTwoColors.length>=5?'disabled':''}>＋ 加一个</button></div>
+            <div class="hint">色样数量和初始颜色每局都会变。你可以随时增减，再把每个颜色调成自己的搭配。</div>
+          </div>
+          <div class="controls-card"><div class="label">正在调色 · 色样 ${activeColor+1}</div><div class="color-chip" id="customPreview"><span>${colorName(stageTwoColors[activeColor])}</span></div><div class="chip-caption"><span>当前颜色</span><b id="customHex"></b></div>
+            ${[['朱砂红',0,'slider-red'],['金橙黄',1,'slider-gold'],['米白',2,'slider-cream']].map(([name,index,cls])=>`<div class="range-row"><div class="range-head"><span>${name}</span><span id="customValue${index}">${stageTwoColors[activeColor][index]}%</span></div><input aria-label="色样${activeColor+1}${name}比例" class="${cls} custom-range" type="range" min="0" max="100" value="${stageTwoColors[activeColor][index]}" data-pigment-index="${index}"></div>`).join('')}
+          </div>
+        </div>
+        <div class="actions"><button class="secondary" id="backMix">← 回上一关</button><div class="feedback" id="paletteFeedback" aria-live="polite"></div><button class="primary" id="submitPalette">收下这组配色 →</button></div>
+      </section>`;
+      const update=()=>{
+        const recipe=stageTwoColors[activeColor],hex=mixRecipe(recipe);
+        document.getElementById('customPreview').style.background=hex;
+        document.getElementById('customHex').textContent=hex;
+        document.querySelectorAll('.custom-range').forEach(el=>{document.getElementById('customValue'+el.dataset.pigmentIndex).textContent=recipe[Number(el.dataset.pigmentIndex)]+'%'});
+        document.querySelectorAll('.palette-choice').forEach((btn,i)=>{btn.querySelector('.swatch').style.background=mixRecipe(stageTwoColors[i]);btn.querySelector('small').textContent=colorName(stageTwoColors[i])});
+      };
+      document.querySelectorAll('.palette-choice').forEach(btn=>btn.onclick=()=>{activeColor=Number(btn.dataset.colorIndex);renderPalette()});
+      document.querySelectorAll('.custom-range').forEach(el=>el.oninput=()=>{stageTwoColors[activeColor][Number(el.dataset.pigmentIndex)]=Number(el.value);update()});
+      document.getElementById('removeColor').onclick=()=>{if(stageTwoColors.length>3){stageTwoColors.pop();activeColor=Math.min(activeColor,stageTwoColors.length-1);renderPalette()}};
+      document.getElementById('addColor').onclick=()=>{if(stageTwoColors.length<5){stageTwoColors.push(randomWarmRecipe());activeColor=stageTwoColors.length-1;renderPalette()}};
+      document.getElementById('shuffleColors').onclick=()=>{let n=randomInt(3,5);if(n===stageTwoColors.length)n=n===5?3:n+1;stageTwoColors=Array.from({length:n},()=>randomWarmRecipe());activeColor=0;renderPalette()};
+      document.getElementById('backMix').onclick=()=>{stage=1;render()};
+      document.getElementById('submitPalette').onclick=()=>{const hexes=stageTwoColors.map(mixRecipe);const rgb=hexes.map(hexToRgb);let d=0,pairs=0;for(let i=0;i<rgb.length;i++)for(let j=i+1;j<rgb.length;j++){d+=Math.sqrt(rgb[i].reduce((s,v,k)=>s+(v-rgb[j][k])**2,0));pairs++}comboScore=Math.min(100,Math.round(68+(pairs?d/pairs:0)/6));totalScore+=comboScore;document.getElementById('paletteFeedback').textContent=`${stageTwoColors.length} 色自由搭配完成，色彩活力 ${comboScore} 分。`;setTimeout(()=>{stage=3;render()},850)};
+      update();
+    }
+    function renderStore(){
+      app.innerHTML=`<section class="panel">${shellTitle('第三关 · 迎新布置','把小店装点起来','给门头、灯笼和窗景挑颜色，让小羊的新年小店开门迎客。','03 / 03')}
+        <div class="store-layout"><div class="shop-scene"><div class="shop" id="shop"><div class="shop-roof"></div><div class="shop-sign">甄彩小铺</div><div class="shop-window"></div><div class="shop-door"></div><canvas class="sheep-canvas shop-sheep" width="128" height="96" aria-label="店门口的小羊"></canvas></div></div>
+          <div class="decor-controls">${[['门头 / 灯笼',0],['招牌底色',1],['窗景点缀',2]].map(([label,index])=>`<div class="decor-row"><b>${label}</b><div class="swatch-picks">${palette.slice(0,5).map(p=>`<button class="swatch-pick ${decoration[index]===p.hex?'active':''}" title="${p.name}" aria-label="${label}选择${p.name}" data-role="${index}" data-color="${p.hex}" style="background:${p.hex}"></button>`).join('')}</div></div>`).join('')}
+            <div class="hint">一抹暖红做主角，金色点亮招牌，再用柔和颜色给画面留点余地。</div>
+          </div>
+        </div>
+        <div class="actions"><button class="secondary" id="backPalette">← 回上一关</button><span class="feedback" id="storeFeedback" aria-live="polite"></span><button class="primary" id="finishStore">开门迎新 →</button></div>
+      </section>`;
+      const apply=()=>{const shop=document.getElementById('shop');shop.style.setProperty('--shop-roof',decoration[0]);shop.style.setProperty('--shop-sign',decoration[1]);shop.style.setProperty('--shop-window',decoration[2])};apply();
+      document.querySelectorAll('.swatch-pick').forEach(btn=>btn.onclick=()=>{decoration[Number(btn.dataset.role)]=btn.dataset.color;document.querySelectorAll(`.swatch-pick[data-role="${btn.dataset.role}"]`).forEach(x=>x.classList.toggle('active',x===btn));apply()});
+      document.getElementById('backPalette').onclick=()=>{stage=2;render()};
+      document.getElementById('finishStore').onclick=()=>{totalScore+=82;stage=4;render()};
+    }
+    function renderFinish(){
+      const resultColors=[currentTarget.hex,...stageTwoColors.map(mixRecipe),decoration[2]];
+      app.innerHTML=`<section class="panel finish"><div class="eyebrow">新岁配色任务完成</div><canvas class="sheep-canvas pixel-sheep" width="128" height="96" aria-label="完成闯关的小羊"></canvas><h2>小羊的迎新配色卡</h2><p class="intro" style="margin:0 auto">你把灯笼调暖了、给年礼选好了颜色，也装点了甄彩小铺。新的一年，从这一组好颜色开始。</p>
+        <div class="result-card"><div class="label">你的新年色盘</div><div class="result-colors">${resultColors.map(x=>`<i title="${x}" style="background:${x}"></i>`).join('')}</div><h3>暖意开场 · 甄彩迎新</h3><p>随机目标：${currentTarget.name} · 调色 ${mixScore} 分 · 自由搭配 ${comboScore} 分</p></div>
+        <div class="services"><div class="service"><b>工厂管理内训</b><small>流程梳理、岗位 SOP 与落地闭环</small></div><div class="service"><b>智能化智造</b><small>把工艺、数据和生产流程连接起来</small></div><div class="service"><b>经销商能力提升</b><small>从产品经营走向综合服务能力</small></div></div>
+        <div class="cta-row" style="justify-content:center"><button class="primary" id="restart">再玩一局</button><button class="secondary" id="about">看看智见甄彩</button><button class="secondary" id="copyCard">复制配色卡文案</button></div>
+      </section>`;
+      document.getElementById('restart').onclick=()=>{stage=0;startNewSession();render()};
+      document.getElementById('about').onclick=()=>showAbout();
+      document.getElementById('copyCard').onclick=async()=>{const btn=document.getElementById('copyCard');const colors=[currentTarget.hex,...stageTwoColors.map(mixRecipe)];const text=`智见甄彩·小羊迎新调色工坊｜本局随机目标：${currentTarget.name} ${currentTarget.hex}｜我的自由色盘：${colors.slice(1).join('、')}。新年一起把好颜色调出来！`;try{await navigator.clipboard.writeText(text);btn.textContent='已复制 ✓'}catch{btn.textContent='配色卡已生成'}setTimeout(()=>btn.textContent='复制配色卡文案',1800)};
+    }
+    function showAbout(){const el=document.createElement('div');el.className='modal-backdrop';el.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="关闭">关闭</button><div class="eyebrow">ABOUT US</div><h3 id="modalTitle">智见甄彩</h3><p>深耕涂料产业制造端与经销渠道端，以 POM 流程体系为基础，提供企业内训、智能化智造、经销商能力提升和配套赋能服务。</p><button class="primary modal-close-bottom">继续逛逛</button></div>`;document.body.appendChild(el);el.querySelector('.modal-close').onclick=()=>el.remove();el.querySelector('.modal-close-bottom').onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()}}
+    startNewSession();
+    render();
+  </script>
+</body>
+</html>
+
